@@ -10,6 +10,12 @@ library(data.table)
 library(gstat)
 library(tidyverse)
 
+downloadButton <- function(...) {
+  tag <- shiny::downloadButton(...)
+  tag$attribs$download <- NULL
+  tag
+}
+
 options(shiny.maxRequestSize = 300 * 1024^2) # 300 MB
 
 # ---------------------------------------------------------------------
